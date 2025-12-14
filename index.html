@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="خيرات للزيوت - زيوت طبيعية عالية الجودة من السمسم والفول السوداني">
+    <meta name="keywords" content="زيت سمسم, زيت فول سوداني, زبدة فول سوداني, خيرات, زيوت طبيعية">
+    <title>خيرات للزيوت | الصفحة الرئيسية</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/loading.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="bottle-container">
+            <svg class="bottle-svg" viewBox="0 0 70 180" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#FFD700" />
+                        <stop offset="50%" style="stop-color:#FFC125" />
+                        <stop offset="100%" style="stop-color:#FFD700" />
+                    </linearGradient>
+                    <linearGradient id="oilGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFE066" />
+                        <stop offset="50%" style="stop-color:#E8C317" />
+                        <stop offset="100%" style="stop-color:#DAA520" />
+                    </linearGradient>
+                    <linearGradient id="capGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#22C55E" />
+                        <stop offset="50%" style="stop-color:#16A34A" />
+                        <stop offset="100%" style="stop-color:#15803D" />
+                    </linearGradient>
+                    <clipPath id="bottleClip">
+                        <!-- Plastic bottle shape - wide bottom, narrow top -->
+                        <path
+                            d="M28 30 L28 25 C28 20 30 18 35 18 C40 18 42 20 42 25 L42 30 C50 35 55 50 55 70 L55 150 C55 165 48 170 35 170 C22 170 15 165 15 150 L15 70 C15 50 20 35 28 30 Z" />
+                    </clipPath>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="2" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Oil Fill -->
+                <g clip-path="url(#bottleClip)">
+                    <rect class="oil-fill oil-fill-mask" x="12" y="35" width="46" height="140" />
+                    <ellipse class="oil-wave" cx="35" cy="50" rx="20" ry="5" />
+                    <circle class="bubble" cx="25" cy="120" r="2.5" />
+                    <circle class="bubble" cx="42" cy="95" r="2" />
+                    <circle class="bubble" cx="32" cy="145" r="2" />
+                </g>
+
+                <!-- Glass Shine -->
+                <path d="M20 70 L20 160 C20 162 22 165 25 165 L27 165 L27 65 C22 65 20 67 20 70 Z"
+                    fill="rgba(255,255,255,0.2)" />
+
+                <!-- Bottle Body -->
+                <path class="bottle-outline" filter="url(#glow)"
+                    d="M28 30 L28 25 C28 20 30 18 35 18 C40 18 42 20 42 25 L42 30 C50 35 55 50 55 70 L55 150 C55 165 48 170 35 170 C22 170 15 165 15 150 L15 70 C15 50 20 35 28 30 Z" />
+
+                <!-- Bottle Neck -->
+                <rect class="bottle-outline" x="30" y="8" width="10" height="12" rx="2" />
+
+                <!-- Cap (Green) -->
+                <rect x="27" y="0" width="16" height="10" rx="3" fill="url(#capGradient)" stroke="url(#neonGradient)"
+                    stroke-width="1" />
+
+                <!-- Cap Ridges -->
+                <line x1="29" y1="2" x2="29" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
+                <line x1="32" y1="2" x2="32" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
+                <line x1="35" y1="2" x2="35" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
+                <line x1="38" y1="2" x2="38" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
+                <line x1="41" y1="2" x2="41" y2="8" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
+            </svg>
+        </div>
+        <div class="loading-text">خيرات للزيوت</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar"></div>
+        </div>
+        <div class="loading-percent" id="loadingPercent">جاري التحميل...</div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-contact">
+                <a href="tel:+201103967705"><i class="fas fa-phone"></i> +20 110 396 7705</a>
+                <a href="mailto:info@khairatgroup.com"><i class="fas fa-envelope"></i> info@khairatgroup.com</a>
+            </div>
+            <div class="top-bar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="lang-toggle" id="langToggle">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">خيرات</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link">منتجاتنا</a></li>
+                    <li><a href="about.html" class="nav-link">من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="search-btn" aria-label="بحث">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="floating-seeds"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">منتجات طبيعية 100%</span>
+                <h1 class="hero-title">زيوت طبيعية <br><span class="highlight">بجودة استثنائية</span></h1>
+                <p class="hero-desc">نقدم لكم أجود أنواع زيوت السمسم والفول السوداني، مستخرجة بعناية فائقة للحفاظ على
+                    قيمتها الغذائية ونكهتها الأصيلة</p>
+                <div class="hero-btns">
+                    <a href="products.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i>
+                        تسوق الآن
+                    </a>
+                    <a href="about.html" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        اكتشف المزيد
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-img-container">
+                    <div class="hero-product-card">
+                        <div class="product-glow"></div>
+                        <img src="images/photo_5976763184037611787_y.jpg" alt="زيت السمسم النقي"
+                            class="hero-product-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64 C480,150 960,-20 1440,64 L1440,120 L0,120 Z" fill="currentColor" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="features-bar">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>طبيعي 100%</h4>
+                        <p>بدون مواد حافظة</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>جودة معتمدة</h4>
+                        <p>شهادات عالمية</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>شحن سريع</h4>
+                        <p>توصيل لباب البيت</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>دعم متواصل</h4>
+                        <p>خدمة 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">تصنيفاتنا</span>
+                <h2 class="section-title">اكتشف منتجاتنا</h2>
+                <p class="section-desc">مجموعة متنوعة من الزيوت والمنتجات الطبيعية عالية الجودة</p>
+            </div>
+            <div class="categories-grid">
+                <a href="products.html?category=sesame-oil" class="category-card">
+                    <div class="category-img">
+                        <img src="images/photo_5976763184037611787_y.jpg" alt="زيت السمسم">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3>زيت السمسم</h3>
+                        <span class="category-count">4 منتجات</span>
+                    </div>
+                </a>
+                <a href="products.html?category=peanut-oil" class="category-card">
+                    <div class="category-img">
+                        <img src="images/photo_5976763184037611789_y.jpg" alt="زيت الفول السوداني">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3>زيت الفول السوداني</h3>
+                        <span class="category-count">3 منتجات</span>
+                    </div>
+                </a>
+                <a href="products.html?category=peanut-butter" class="category-card">
+                    <div class="category-img">
+                        <img src="images/photo_5976763184037611791_y.jpg" alt="زبدة الفول السوداني">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3>زبدة الفول السوداني</h3>
+                        <span class="category-count">3 منتجات</span>
+                    </div>
+                </a>
+                <a href="products.html?category=seeds" class="category-card">
+                    <div class="category-img">
+                        <img src="images/photo_5976763184037611794_y.jpg" alt="البذور الخام">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3>البذور الخام</h3>
+                        <span class="category-count">4 منتجات</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">الأكثر مبيعاً</span>
+                <h2 class="section-title">منتجات مميزة</h2>
+                <p class="section-desc">اكتشف منتجاتنا الأكثر طلباً من عملائنا</p>
+            </div>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+            <div class="section-footer">
+                <a href="products.html" class="btn btn-outline">
+                    عرض جميع المنتجات
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Khairat Section -->
+    <section class="why-us section">
+        <div class="container">
+            <div class="why-us-content">
+                <div class="why-us-text">
+                    <span class="section-badge">لماذا خيرات؟</span>
+                    <h2 class="section-title">ما يميز منتجاتنا</h2>
+                    <p class="section-desc">نلتزم بأعلى معايير الجودة لنقدم لكم منتجات استثنائية</p>
+
+                    <div class="why-us-list">
+                        <div class="why-item">
+                            <div class="why-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="why-text">
+                                <h4>جودة بأعلى المعايير</h4>
+                                <p>نستخدم أفضل المواد الخام وأحدث التقنيات لضمان تقديم منتجات بأعلى مستويات الجودة</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="why-text">
+                                <h4>مكونات طبيعية</h4>
+                                <p>جميع منتجاتنا خالية من المواد الحافظة والإضافات الصناعية</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon">
+                                <i class="fas fa-globe-africa"></i>
+                            </div>
+                            <div class="why-text">
+                                <h4>التزام بالاستدامة</h4>
+                                <p>نعتمد على ممارسات إنتاج مستدامة تحافظ على البيئة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-us-image">
+                    <div class="why-img-container">
+                        <img src="images/why-us.jpg" alt="جودة خيرات">
+                        <div class="why-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="500">0</span>+
+                                <span class="stat-label">عميل سعيد</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="14">0</span>
+                                <span class="stat-label">منتج مميز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">آراء العملاء</span>
+                <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+            </div>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"زيت السمسم من خيرات هو الأفضل! نكهة رائعة وجودة لا تُضاهى. أنصح الجميع
+                        بتجربته."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">أ</div>
+                        <div class="author-info">
+                            <h5>أحمد محمد</h5>
+                            <span>القاهرة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"زبدة الفول السوداني لذيذة جداً وطبيعية. أولادي يحبونها! شكراً خيرات على
+                        هذا المنتج الرائع."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س</div>
+                        <div class="author-info">
+                            <h5>سارة علي</h5>
+                            <span>الإسكندرية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"منتجات ممتازة وخدمة توصيل سريعة. أصبحت عميلاً دائماً لخيرات."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h5>محمود عبدالله</h5>
+                            <span>6 أكتوبر</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>اشترك في نشرتنا البريدية</h3>
+                    <p>احصل على أحدث العروض والمنتجات الجديدة</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit" class="btn btn-primary">اشترك الآن</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🌿</span>
+                        <span class="logo-text">خيرات</span>
+                    </a>
+                    <p>رائدين في تقديم منتجات عالية الجودة في عالم الزيوت الطبيعية</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">منتجاتنا</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>منتجاتنا</h4>
+                    <ul>
+                        <li><a href="products.html?category=sesame-oil">زيت السمسم</a></li>
+                        <li><a href="products.html?category=peanut-oil">زيت الفول السوداني</a></li>
+                        <li><a href="products.html?category=peanut-butter">زبدة الفول السوداني</a></li>
+                        <li><a href="products.html?category=seeds">البذور الخام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>مصر - 6 أكتوبر - المنطقة الصناعية الثالثة</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+201103967705">+20 110 396 7705</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@khairatgroup.com">info@khairatgroup.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 خيرات للزيوت. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3><i class="fas fa-shopping-bag"></i> سلة التسوق</h3>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-drawer-body" id="cartItems">
+            <!-- Cart items will be loaded via JavaScript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0 ج.م</span>
+            </div>
+            <a href="cart.html" class="btn btn-primary btn-block">عرض السلة</a>
+            <a href="checkout.html" class="btn btn-secondary btn-block">إتمام الشراء</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Loading Screen Controller -->
+    <script>
+        // Hide loading screen when page is fully loaded
+        window.addEventListener('load', function () {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const loadingPercent = document.getElementById('loadingPercent');
+
+            // Fast loading simulation
+            setTimeout(() => {
+                loadingPercent.textContent = 'تم التحميل!';
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                }, 300);
+            }, 1200);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+/* ================================================
+   LOADING SCREEN - Neon Oil Bottle Animation
+   ================================================ */
+
+/* Loading Screen Container */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f23 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Glowing Background Effect */
+.loading-screen::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Oil Bottle Container */
+.bottle-container {
+    position: relative;
+    width: 140px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+/* Oil Bottle SVG */
+.bottle-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+}
+
+/* Bottle Outline - Neon Effect */
+.bottle-outline {
+    fill: none;
+    stroke: url(#neonGradient);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+}
+
+/* Oil Fill Animation - FILLS ONCE */
+.oil-fill {
+    fill: url(#oilGradient);
+    opacity: 0.95;
+}
+
+.oil-fill-mask {
+    animation: fill-up-once 1.5s ease-out forwards;
+    transform-origin: bottom;
+}
+
+@keyframes fill-up-once {
+    0% {
+        transform: translateY(100%);
+    }
+
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+/* Wave Effect on Oil */
+.oil-wave {
+    fill: rgba(255, 220, 100, 0.4);
+    animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: translateX(-3px) scaleY(1);
+    }
+
+    50% {
+        transform: translateX(3px) scaleY(1.2);
+    }
+}
+
+/* Bubbles Animation */
+.bubble {
+    fill: rgba(255, 255, 255, 0.7);
+    animation: bubble-rise 1s ease-out forwards;
+    opacity: 0;
+}
+
+.bubble:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.bubble:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.bubble:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+@keyframes bubble-rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-50px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Glass Shine */
+.bottle-shine {
+    animation: shine 2s ease-in-out infinite;
+}
+
+@keyframes shine {
+
+    0%,
+    100% {
+        opacity: 0.1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* Loading Text */
+.loading-text {
+    color: #FFD700;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.9),
+        0 0 30px rgba(255, 215, 0, 0.5);
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+}
+
+/* Progress Bar */
+.loading-progress {
+    width: 150px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.loading-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+    background-size: 200% 100%;
+    border-radius: 2px;
+    animation: progress-fill 1.5s ease-out forwards, shimmer 0.8s linear infinite;
+}
+
+@keyframes progress-fill {
+    0% {
+        width: 0%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Percentage Text */
+.loading-percent {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق | خيرات للزيوت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-contact">
+                <a href="tel:+201103967705"><i class="fas fa-phone"></i> +20 110 396 7705</a>
+                <a href="mailto:info@khairatgroup.com"><i class="fas fa-envelope"></i> info@khairatgroup.com</a>
+            </div>
+            <div class="top-bar-actions">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="lang-toggle" id="langToggle">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><span class="logo-icon">🌿</span><span class="logo-text">خيرات</span></a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link">منتجاتنا</a></li>
+                    <li><a href="about.html" class="nav-link">من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" id="cartBtn"><i class="fas fa-shopping-bag"></i><span class="cart-count"
+                        id="cartCount">0</span></button>
+                <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section style="background: var(--gradient-hero); padding: var(--space-3xl) 0;">
+        <div class="container" style="text-align: center;">
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: var(--space-md);">سلة التسوق</h1>
+            <p style="color: var(--text-secondary);">راجع منتجاتك قبل إتمام الشراء</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="cart-grid">
+                <!-- Cart Items -->
+                <div class="cart-items" id="cartPageItems">
+                    <!-- Will be populated by JS -->
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h3>ملخص الطلب</h3>
+                    <div class="summary-row">
+                        <span>المجموع الفرعي</span>
+                        <span id="subtotal">0 ج.م</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الشحن</span>
+                        <span id="shipping">يحدد لاحقاً</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>الإجمالي</span>
+                        <span id="total">0 ج.م</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-block" style="padding: var(--space-lg);">
+                        <i class="fas fa-lock"></i>
+                        إتمام الشراء
+                    </a>
+                    <a href="products.html" class="btn btn-secondary btn-block" style="margin-top: var(--space-sm);">
+                        <i class="fas fa-shopping-bag"></i>
+                        متابعة التسوق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo"><span class="logo-icon">🌿</span><span
+                            class="logo-text">خيرات</span></a>
+                    <p>رائدين في تقديم منتجات عالية الجودة في عالم الزيوت الطبيعية</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">منتجاتنا</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>منتجاتنا</h4>
+                    <ul>
+                        <li><a href="products.html?category=sesame-oil">زيت السمسم</a></li>
+                        <li><a href="products.html?category=peanut-oil">زيت الفول السوداني</a></li>
+                        <li><a href="products.html?category=peanut-butter">زبدة الفول السوداني</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i><span>مصر - 6 أكتوبر</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+201103967705">+20 110 396 7705</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 خيرات للزيوت. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderCartPage();
+        });
+
+        function renderCartPage() {
+            const container = document.getElementById('cartPageItems');
+            const items = JSON.parse(localStorage.getItem('khairatCart')) || [];
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: var(--space-3xl);">
+                        <i class="fas fa-shopping-bag" style="font-size: 4rem; color: var(--text-muted); opacity: 0.3; margin-bottom: var(--space-lg);"></i>
+                        <h3 style="margin-bottom: var(--space-md);">سلتك فارغة</h3>
+                        <p style="color: var(--text-muted); margin-bottom: var(--space-xl);">لم تضف أي منتجات بعد</p>
+                        <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="cart-items-header">
+                    <span>المنتج</span>
+                    <span>السعر</span>
+                    <span>الكمية</span>
+                    <span>الإجمالي</span>
+                    <span></span>
+                </div>
+            `;
+
+            let subtotal = 0;
+            items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <div class="cart-row">
+                        <div class="cart-product">
+                            <div class="cart-product-img">
+                                <img src="${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.png'">
+                            </div>
+                            <div>
+                                <div class="cart-product-name">${item.name}</div>
+                                <div class="cart-product-size">${item.size}</div>
+                            </div>
+                        </div>
+                        <div>${formatPrice(item.price)}</div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="updateCartQty(${item.id}, '${item.size}', ${item.quantity - 1})">-</button>
+                            <span class="qty-value">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateCartQty(${item.id}, '${item.size}', ${item.quantity + 1})">+</button>
+                        </div>
+                        <div style="font-weight: 700; color: var(--color-gold);">${formatPrice(itemTotal)}</div>
+                        <button onclick="removeCartItem(${item.id}, '${item.size}')" style="color: var(--text-muted); padding: var(--space-sm);">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('total').textContent = formatPrice(subtotal);
+        }
+
+        function updateCartQty(id, size, newQty) {
+            if (newQty < 1) return;
+            let items = JSON.parse(localStorage.getItem('khairatCart')) || [];
+            const item = items.find(i => i.id === id && i.size === size);
+            if (item) {
+                item.quantity = newQty;
+                localStorage.setItem('khairatCart', JSON.stringify(items));
+                renderCartPage();
+                cart.updateCartCount();
+            }
+        }
+
+        function removeCartItem(id, size) {
+            let items = JSON.parse(localStorage.getItem('khairatCart')) || [];
+            items = items.filter(i => !(i.id === id && i.size === size));
+            localStorage.setItem('khairatCart', JSON.stringify(items));
+            renderCartPage();
+            cart.updateCartCount();
+        }
+    </script>
+</body>
+
+</html>

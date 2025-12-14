@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | خيرات للزيوت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Top Bar & Header (same as other pages) -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-contact">
+                <a href="tel:+201103967705"><i class="fas fa-phone"></i> +20 110 396 7705</a>
+                <a href="mailto:info@khairatgroup.com"><i class="fas fa-envelope"></i> info@khairatgroup.com</a>
+            </div>
+            <div class="top-bar-actions">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="lang-toggle" id="langToggle">EN</button>
+            </div>
+        </div>
+    </div>
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><span class="logo-icon">🌿</span><span class="logo-text">خيرات</span></a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link">منتجاتنا</a></li>
+                    <li><a href="about.html" class="nav-link">من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" id="cartBtn"><i class="fas fa-shopping-bag"></i><span class="cart-count"
+                        id="cartCount">0</span></button>
+                <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-grid" id="productDetail">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">قد يعجبك أيضاً</span>
+                <h2 class="section-title">منتجات مشابهة</h2>
+            </div>
+            <div class="products-grid" id="relatedProducts"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo"><span class="logo-icon">🌿</span><span
+                            class="logo-text">خيرات</span></a>
+                    <p>رائدين في تقديم منتجات عالية الجودة في عالم الزيوت الطبيعية</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">منتجاتنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>منتجاتنا</h4>
+                    <ul>
+                        <li><a href="products.html?category=sesame-oil">زيت السمسم</a></li>
+                        <li><a href="products.html?category=peanut-butter">زبدة الفول السوداني</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i><a href="tel:+201103967705">+20 110 396 7705</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 خيرات للزيوت.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3><i class="fas fa-shopping-bag"></i> سلة التسوق</h3><button class="cart-close" id="cartClose"><i
+                    class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-drawer-body" id="cartItems"></div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total"><span>الإجمالي:</span><span id="cartTotal">0 ج.م</span></div>
+            <a href="cart.html" class="btn btn-primary btn-block">عرض السلة</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let currentProduct = null;
+        let selectedSize = null;
+        let quantity = 1;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (productId) {
+                currentProduct = getProductById(productId);
+                if (currentProduct) {
+                    selectedSize = currentProduct.size;
+                    renderProductDetail();
+                    renderRelatedProducts();
+                    document.title = `${currentProduct.name} | خيرات للزيوت`;
+                }
+            }
+        });
+
+        function renderProductDetail() {
+            const container = document.getElementById('productDetail');
+            if (!currentProduct) return;
+
+            container.innerHTML = `
+                <div class="product-gallery">
+                    <div class="product-main-img">
+                        <img src="${currentProduct.image}" alt="${currentProduct.name}" id="mainImage" onerror="this.src='images/placeholder.png'">
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <span class="product-detail-category">${currentProduct.categoryName}</span>
+                    <h1 class="product-detail-title">${currentProduct.name}</h1>
+                    <div class="product-rating" style="margin-bottom: var(--space-lg);">
+                        ${generateStars(currentProduct.rating)}
+                        <span>(${currentProduct.reviews} تقييم)</span>
+                    </div>
+                    <p class="product-detail-price">${formatPrice(currentProduct.price)}</p>
+                    <p class="product-detail-desc">${currentProduct.description}</p>
+                    
+                    ${currentProduct.sizes ? `
+                        <div class="product-sizes">
+                            <h4>الحجم:</h4>
+                            <div class="size-options">
+                                ${currentProduct.sizes.map(size => `
+                                    <button class="size-option ${size === selectedSize ? 'active' : ''}" onclick="selectSize('${size}')">${size}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="product-quantity">
+                        <h4>الكمية:</h4>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="changeQty(-1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1" id="qtyInput" onchange="updateQty(this.value)">
+                            <button class="quantity-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions-btns">
+                        <button class="btn btn-primary" onclick="addToCart()">
+                            <i class="fas fa-shopping-bag"></i>
+                            أضف للسلة
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    ${currentProduct.features ? `
+                        <div style="margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid var(--border-color);">
+                            <h4 style="margin-bottom: var(--space-md);">مميزات المنتج:</h4>
+                            <ul style="color: var(--text-secondary);">
+                                ${currentProduct.features.map(f => `<li style="margin-bottom: var(--space-sm);"><i class="fas fa-check" style="color: var(--color-gold); margin-left: var(--space-sm);"></i>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-option').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === size);
+            });
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('qtyInput');
+            quantity = Math.max(1, parseInt(input.value) + delta);
+            input.value = quantity;
+        }
+
+        function updateQty(val) {
+            quantity = Math.max(1, parseInt(val) || 1);
+            document.getElementById('qtyInput').value = quantity;
+        }
+
+        function addToCart() {
+            if (currentProduct) {
+                cart.addItem(currentProduct.id, quantity, selectedSize);
+            }
+        }
+
+        function renderRelatedProducts() {
+            const container = document.getElementById('relatedProducts');
+            const related = productsData
+                .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+                .slice(0, 4);
+            container.innerHTML = related.map(p => generateProductCard(p)).join('');
+        }
+    </script>
+</body>
+
+</html>

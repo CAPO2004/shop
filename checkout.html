@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إتمام الطلب - خيرات للزيوت">
+    <title>إتمام الطلب | خيرات للزيوت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .checkout-page {
+            padding: var(--space-3xl) 0;
+            min-height: 70vh;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        @media (max-width: 968px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkout-form {
+            background: var(--surface-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .checkout-section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .checkout-section h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: var(--space-lg);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .checkout-section h3 i {
+            color: var(--color-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+            padding: var(--space-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-method:hover {
+            border-color: var(--color-gold);
+        }
+
+        .payment-method.selected {
+            border-color: var(--color-gold);
+            background: rgba(212, 168, 75, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-gold);
+        }
+
+        .payment-method span {
+            display: block;
+            font-weight: 600;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--surface-card);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .order-summary h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: var(--space-lg);
+        }
+
+        .order-item {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .order-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .order-item-details {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .order-item-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+
+        .order-totals {
+            border-top: 2px solid var(--border-color);
+            padding-top: var(--space-md);
+        }
+
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+        }
+
+        .order-total-row.grand-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--color-gold);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--space-sm);
+            padding-top: var(--space-md);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-gold);
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: var(--space-lg);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Empty Cart */
+        .checkout-empty {
+            text-align: center;
+            padding: var(--space-3xl);
+        }
+
+        .checkout-empty i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .checkout-empty h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: var(--surface-card);
+            padding: var(--space-3xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            max-width: 450px;
+            margin: var(--space-md);
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .success-content h2 {
+            color: #22c55e;
+            margin-bottom: var(--space-md);
+        }
+
+        .success-content p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+        }
+
+        .order-number {
+            background: var(--bg-secondary);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .order-number span {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-gold);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-contact">
+                <a href="tel:+201103967705"><i class="fas fa-phone"></i> +20 110 396 7705</a>
+                <a href="mailto:info@khairatgroup.com"><i class="fas fa-envelope"></i> info@khairatgroup.com</a>
+            </div>
+            <div class="top-bar-actions">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="lang-toggle" id="langToggle">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">خيرات</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link">منتجاتنا</a></li>
+                    <li><a href="about.html" class="nav-link">من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: var(--gradient-hero); padding: var(--space-3xl) 0;">
+        <div class="container" style="text-align: center;">
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: var(--space-md);">إتمام الطلب</h1>
+            <p style="color: var(--text-secondary);">أكمل بيانات الشحن والدفع لإتمام طلبك</p>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="checkout-page">
+        <div class="container">
+            <div id="checkoutContent">
+                <!-- Will be filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>تم الطلب بنجاح!</h2>
+            <p>شكراً لك! تم استلام طلبك وسيتم التواصل معك قريباً لتأكيد الطلب.</p>
+            <div class="order-number">
+                <small>رقم الطلب</small><br>
+                <span id="orderNumber">#KH-0000</span>
+            </div>
+            <a href="index.html" class="btn btn-primary" style="display: inline-block; padding: 12px 32px;">
+                العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🌿</span>
+                        <span class="logo-text">خيرات</span>
+                    </a>
+                    <p>نقدم أجود أنواع الزيوت الطبيعية من السمسم والفول السوداني، مستخلصة بأحدث التقنيات للحفاظ على
+                        القيمة الغذائية.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="products.html">منتجاتنا</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-phone"></i> +20 110 396 7705</p>
+                    <p><i class="fas fa-envelope"></i> info@khairatgroup.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> مصر</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 خيرات للزيوت. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Checkout Page Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkoutContent = document.getElementById('checkoutContent');
+            const cartItems = cart.items;
+
+            if (cartItems.length === 0) {
+                // Empty cart
+                checkoutContent.innerHTML = `
+                    <div class="checkout-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>السلة فارغة</h2>
+                        <p>لا توجد منتجات في السلة. تصفح منتجاتنا وأضف ما يعجبك!</p>
+                        <a href="products.html" class="btn btn-primary" style="display: inline-block; margin-top: 20px;">
+                            تصفح المنتجات
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate totals
+            const subtotal = cart.getTotal();
+            const shipping = subtotal >= 500 ? 0 : 50;
+            const total = subtotal + shipping;
+
+            // Render checkout page
+            checkoutContent.innerHTML = `
+                <div class="checkout-container">
+                    <div class="checkout-form">
+                        <form id="checkoutForm">
+                            <!-- Customer Info -->
+                            <div class="checkout-section">
+                                <h3><i class="fas fa-user"></i> بيانات العميل</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>الاسم الأول *</label>
+                                        <input type="text" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الاسم الأخير *</label>
+                                        <input type="text" name="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم الهاتف *</label>
+                                    <input type="tel" name="phone" placeholder="01xxxxxxxxx" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" name="email" placeholder="example@email.com">
+                                </div>
+                            </div>
+                            
+                            <!-- Shipping Address -->
+                            <div class="checkout-section">
+                                <h3><i class="fas fa-map-marker-alt"></i> عنوان الشحن</h3>
+                                <div class="form-group">
+                                    <label>المحافظة *</label>
+                                    <select name="governorate" required>
+                                        <option value="">اختر المحافظة</option>
+                                        <option value="cairo">القاهرة</option>
+                                        <option value="giza">الجيزة</option>
+                                        <option value="alexandria">الإسكندرية</option>
+                                        <option value="dakahlia">الدقهلية</option>
+                                        <option value="sharqia">الشرقية</option>
+                                        <option value="qalyubia">القليوبية</option>
+                                        <option value="gharbia">الغربية</option>
+                                        <option value="monufia">المنوفية</option>
+                                        <option value="beheira">البحيرة</option>
+                                        <option value="kafr-el-sheikh">كفر الشيخ</option>
+                                        <option value="damietta">دمياط</option>
+                                        <option value="port-said">بورسعيد</option>
+                                        <option value="ismailia">الإسماعيلية</option>
+                                        <option value="suez">السويس</option>
+                                        <option value="fayoum">الفيوم</option>
+                                        <option value="beni-suef">بني سويف</option>
+                                        <option value="minya">المنيا</option>
+                                        <option value="asyut">أسيوط</option>
+                                        <option value="sohag">سوهاج</option>
+                                        <option value="qena">قنا</option>
+                                        <option value="luxor">الأقصر</option>
+                                        <option value="aswan">أسوان</option>
+                                        <option value="red-sea">البحر الأحمر</option>
+                                        <option value="matrouh">مطروح</option>
+                                        <option value="north-sinai">شمال سيناء</option>
+                                        <option value="south-sinai">جنوب سيناء</option>
+                                        <option value="new-valley">الوادي الجديد</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>المدينة/المنطقة *</label>
+                                    <input type="text" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>العنوان بالتفصيل *</label>
+                                    <textarea name="address" placeholder="الشارع - رقم المبنى - الطابق - أي علامة مميزة" required></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Method -->
+                            <div class="checkout-section">
+                                <h3><i class="fas fa-credit-card"></i> طريقة الدفع</h3>
+                                <div class="payment-methods">
+                                    <div class="payment-method selected" data-method="cod">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>الدفع عند الاستلام</span>
+                                    </div>
+                                    <div class="payment-method" data-method="vodafone">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>فودافون كاش</span>
+                                    </div>
+                                    <div class="payment-method" data-method="instapay">
+                                        <i class="fas fa-wallet"></i>
+                                        <span>انستاباي</span>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="paymentMethod" value="cod">
+                            </div>
+                            
+                            <!-- Notes -->
+                            <div class="checkout-section">
+                                <h3><i class="fas fa-sticky-note"></i> ملاحظات</h3>
+                                <div class="form-group">
+                                    <textarea name="notes" placeholder="أي ملاحظات خاصة بالطلب (اختياري)"></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="order-summary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="order-items">
+                            ${cartItems.map(item => `
+                                <div class="order-item">
+                                    <div class="order-item-img">
+                                        <img src="${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.png'">
+                                    </div>
+                                    <div class="order-item-details">
+                                        <div class="order-item-name">${item.name}</div>
+                                        <div class="order-item-meta">${item.size} × ${item.quantity}</div>
+                                    </div>
+                                    <div class="order-item-price">${item.price * item.quantity} ج.م</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-totals">
+                            <div class="order-total-row">
+                                <span>المجموع الفرعي</span>
+                                <span>${subtotal} ج.م</span>
+                            </div>
+                            <div class="order-total-row">
+                                <span>الشحن</span>
+                                <span>${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}</span>
+                            </div>
+                            <div class="order-total-row grand-total">
+                                <span>الإجمالي</span>
+                                <span>${total} ج.م</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="checkout-btn" id="placeOrderBtn">
+                            <i class="fas fa-check"></i> تأكيد الطلب
+                        </button>
+                        <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <i class="fas fa-lock"></i> بياناتك آمنة ومشفرة
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Payment method selection
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function () {
+                    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    document.querySelector('[name="paymentMethod"]').value = this.dataset.method;
+                });
+            });
+
+            // Form submission
+            document.getElementById('placeOrderBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                const form = document.getElementById('checkoutForm');
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                // Disable button
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+
+                // Simulate order processing
+                setTimeout(() => {
+                    // Generate order number
+                    const orderNumber = 'KH-' + Date.now().toString().slice(-6);
+                    document.getElementById('orderNumber').textContent = '#' + orderNumber;
+
+                    // Save order to localStorage
+                    const formData = new FormData(form);
+                    const order = {
+                        id: orderNumber,
+                        customer: {
+                            firstName: formData.get('firstName'),
+                            lastName: formData.get('lastName'),
+                            phone: formData.get('phone'),
+                            email: formData.get('email')
+                        },
+                        address: {
+                            governorate: formData.get('governorate'),
+                            city: formData.get('city'),
+                            address: formData.get('address')
+                        },
+                        paymentMethod: formData.get('paymentMethod'),
+                        notes: formData.get('notes'),
+                        items: cartItems,
+                        subtotal: subtotal,
+                        shipping: shipping,
+                        total: total,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    };
+
+                    // Save to orders history
+                    const orders = JSON.parse(localStorage.getItem('khairatOrders') || '[]');
+                    orders.push(order);
+                    localStorage.setItem('khairatOrders', JSON.stringify(orders));
+
+                    // Clear cart
+                    cart.clear();
+
+                    // Show success modal
+                    document.getElementById('successModal').classList.add('active');
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+
+</html>

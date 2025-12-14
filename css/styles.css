@@ -1,0 +1,265 @@
+/* ================================================
+   KHAIRAT STORE - CSS VARIABLES & BASE STYLES
+   ================================================ */
+
+:root {
+    /* Primary Colors - Khairat Green Theme */
+    --color-primary: #394a28;
+    --color-primary-light: #4a5f35;
+    --color-primary-dark: #2a3a1d;
+    --color-secondary: #5a7a3d;
+    --color-accent: #8BC34A;
+
+    /* Legacy aliases for compatibility */
+    --color-gold: #394a28;
+    --color-gold-light: #4a5f35;
+    --color-gold-dark: #2a3a1d;
+    --color-olive: #394a28;
+    --color-olive-light: #4a5f35;
+    --color-olive-dark: #2a3a1d;
+
+    /* Neutral Colors */
+    --color-cream: #F8F9F5;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F5F7F2;
+    --bg-tertiary: #EEF2E8;
+    --surface-card: #FFFFFF;
+    --surface-overlay: rgba(0, 0, 0, 0.5);
+
+    /* Text Colors */
+    --text-primary: #1a2412;
+    --text-secondary: #3d4a35;
+    --text-muted: #6b7a5f;
+    --text-light: #FFFFFF;
+
+    /* Border & Shadow */
+    --border-color: rgba(57, 74, 40, 0.15);
+    --shadow-sm: 0 2px 8px rgba(57, 74, 40, 0.08);
+    --shadow-md: 0 4px 20px rgba(57, 74, 40, 0.12);
+    --shadow-lg: 0 8px 40px rgba(57, 74, 40, 0.18);
+    --shadow-gold: 0 4px 20px rgba(57, 74, 40, 0.3);
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    --gradient-olive: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    --gradient-hero: linear-gradient(135deg, #F5F7F2 0%, #EEF2E8 50%, #E8EDE2 100%);
+
+    /* Typography */
+    --font-primary: 'Cairo', sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+    --radius-full: 50%;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+
+    /* Container */
+    --container-max: 1280px;
+    --container-padding: 1.5rem;
+}
+
+/* Dark Mode - Soft Dark Theme */
+[data-theme="dark"] {
+    /* Background Colors - Softer Dark */
+    --bg-primary: #1F2937;
+    --bg-secondary: #374151;
+    --bg-tertiary: #4B5563;
+    --surface-card: #2D3748;
+    --surface-overlay: rgba(31, 41, 55, 0.95);
+
+    /* Text Colors */
+    --text-primary: #F9FAFB;
+    --text-secondary: #D1D5DB;
+    --text-muted: #9CA3AF;
+
+    /* Brand Colors */
+    --color-primary: #4A7D58;
+    --color-gold: #F59E0B;
+    --color-gold-light: #FBBF24;
+    --color-gold-dark: #D97706;
+
+    /* Borders & Shadows */
+    --border-color: rgba(255, 255, 255, 0.15);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 4px 20px rgba(245, 158, 11, 0.3);
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, #4A7D58 0%, #5A8D68 50%, #F59E0B 100%);
+    --gradient-olive: linear-gradient(135deg, #3A6D48 0%, #4A7D58 100%);
+    --gradient-hero: linear-gradient(135deg, #1F2937 0%, #374151 50%, #4B5563 100%);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.7;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-normal);
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+input,
+textarea {
+    font-family: inherit;
+    border: none;
+    outline: none;
+}
+
+::selection {
+    background-color: var(--color-gold);
+    color: var(--text-light);
+}
+
+/* Utilities */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.section {
+    padding: var(--space-4xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-3xl);
+}
+
+.section-badge {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-md);
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.2) 100%);
+    color: var(--color-gold-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-md);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+}
+
+.section-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.section-footer {
+    text-align: center;
+    margin-top: var(--space-2xl);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: var(--gradient-gold);
+    color: var(--text-light);
+    box-shadow: var(--shadow-gold);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(201, 162, 39, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-secondary);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.btn-outline:hover {
+    background: var(--color-gold);
+    color: var(--text-light);
+}
+
+.btn-block {
+    width: 100%;
+}
